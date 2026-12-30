@@ -31,9 +31,19 @@ int main(void) {
 
 ## Build & Test
 
+
+Linux:
+
 ```sh
-make (or build.bat if on windows)
+make
 ./bin/example
+
+```
+
+Windows:
+```sh
+.\build.bat
+.\bin\example
 
 ```
 
