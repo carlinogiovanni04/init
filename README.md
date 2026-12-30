@@ -32,7 +32,7 @@ int main(void) {
 ## Build & Test
 
 ```sh
-make
+make (or build.bat if on windows)
 ./bin/example
 
 ```

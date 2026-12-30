@@ -457,8 +457,13 @@ INIT_HEADER_IMPLEMENTATION InitIOStatus init_file_write_to_disk(const char *file
     if (!file_path || !file) {
         return INIT_IO_ERR_ARGS;
     }
-
-    FILE *out = fopen(file_path, "wb");
+    FILE *out = NULL;
+    
+#ifdef _WIN32
+    fopen_s(&out, file_path, "wb");
+#else
+    out = fopen(file_path, "wb");
+#endif
     if (!out) {
         return INIT_IO_ERR_OPEN;
     }
@@ -549,13 +554,16 @@ INIT_HEADER_IMPLEMENTATION InitFile init_file_read_from_disk(
         status = INIT_IO_ERR_ARGS;
         goto fail;
     }
-
+#ifdef _WIN32
+    // NOTE(Giovanni): I hate msvc
+    fopen_s(&in, file_path, "rb");
+#else
     in = fopen(file_path, "rb");
+#endif
     if (!in) {
         status = INIT_IO_ERR_OPEN;
         goto fail;
     }
-
     if (fseek(in, 0, SEEK_END) != 0) {
         status = INIT_IO_ERR_SEEK;
         goto fail;
